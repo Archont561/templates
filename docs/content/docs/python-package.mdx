@@ -1,0 +1,71 @@
+---
+title: Python package starter
+description: A src-layout package with unit tests and one push-triggered workflow. Standard library only.
+icon: Package
+---
+
+## Generate a project
+
+<Steps>
+<Step>
+
+### Choose how to generate
+
+The Python package isn't the default starter, so pass `-d starter=python-package` to Copier. Both examples use `main`; replace it with a reviewed commit SHA for reproducible generation. The first route needs Git and Pixi on Linux x86-64; the second needs Git and Copier 9.
+
+<Tabs items={['Clone first','Direct from Git']}>
+<Tab value="Clone first">
+```bash
+git clone https://github.com/Archont561/templates.git
+cd templates
+pixi install --locked
+pixi run copier copy --vcs-ref HEAD --defaults -d starter=python-package . ../my-package
+cd ../my-package
+```
+</Tab>
+<Tab value="Direct from Git">
+```bash
+copier copy --vcs-ref main --defaults -d starter=python-package https://github.com/Archont561/templates.git my-package
+cd my-package
+```
+</Tab>
+</Tabs>
+</Step>
+<Step>
+
+### Run the generated tests
+
+The tests import the package straight from `src/`; nothing needs building or installing.
+
+```bash
+python -m unittest discover -s tests
+```
+
+The suite runs two checks and reports `OK` on the last line of standard error.
+
+</Step>
+<Step>
+
+### See it run on GitHub
+
+Create an empty GitHub repo, then run the following **from the generated project**. Substitute your own remote URL. The first push to `main` triggers **Test** under Actions if workflows are enabled.
+
+```bash
+git init -b main
+git add .
+git commit -m "Generate Python package starter"
+git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPO.git
+git push -u origin main
+```
+</Step>
+</Steps>
+
+## What ships
+
+<Files><Folder name="my-package" defaultOpen><File name="README.md"/><File name="pyproject.toml"/><File name=".gitignore"/><Folder name="src" defaultOpen><Folder name="python_package" defaultOpen><File name="__init__.py"/></Folder></Folder><Folder name="tests" defaultOpen><File name="test_python_package.py"/></Folder><Folder name=".github/workflows" defaultOpen><File name="test.yml"/></Folder></Folder></Files>
+
+## Template answers
+
+<TypeTable type={{starter:{type:'string',default:'hello',description:'Payload to render. Pass -d starter=python-package to select this starter.'},project_name:{type:'string',default:'Python package',description:'Project display name in README.md and the package description.'},package_name:{type:'string',default:'python_package',description:'Python import name derived from the project name. Pass -d package_name="my_pkg" to override.'}}}/>
+
+<Callout title="Keep the default in mind">Omitting `-d starter=python-package` renders **Hello** instead. Copier maps the answer to a payload directory through the root `copier.yml`.</Callout>

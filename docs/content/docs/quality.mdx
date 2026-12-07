@@ -9,7 +9,7 @@ icon: ShieldCheck
 | Gate | When | What counts as success |
 | --- | --- | --- |
 | Catalog lint | PR and push to main | Python automation, catalog layout, and prose pass rude-clean-code, alint, rumdl, and Vale. |
-| Copier smoke | PR and push to main | A fresh render contains the Hello workflow, renders the chosen name, and prints exactly `hello world`. |
+| Copier smoke | PR and push to main | A fresh render of each starter contains only its own payload and renders the chosen name. Hello prints exactly `hello world`, and the package’s tests pass. |
 | Live fixture | Weekly on Monday at 01:17 UTC or manual dispatch on main | A private repository actually runs `hello.yml` at the pushed commit, the `hello` job succeeds, and its log contains the greeting. |
 
 ## Reproduce the fast gates
