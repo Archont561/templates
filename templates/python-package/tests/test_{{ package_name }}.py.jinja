@@ -1,0 +1,21 @@
+"""Tests for the generated package, run without installing it."""
+
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from {{ package_name }} import greet
+
+
+class GreetTest(unittest.TestCase):
+    def test_default(self):
+        self.assertEqual(greet(), "hello world")
+
+    def test_name(self):
+        self.assertEqual(greet("catalog"), "hello catalog")
+
+
+if __name__ == "__main__":
+    unittest.main()
