@@ -1,5 +1,18 @@
-_subdirectory: templates/hello
+_subdirectory: "templates/{{ starter }}"
+starter:
+  type: str
+  help: Starter to render
+  default: hello
+  choices:
+    Hello: hello
+    Python package: python-package
 project_name:
   type: str
-  default: Hello
+  default: "{% if starter == 'hello' %}Hello{% else %}Python package{% endif %}"
   help: Project display name
+package_name:
+  type: str
+  help: Python import name (lowercase letters, digits, underscores)
+  default: "{{ project_name | lower | replace(' ', '_') | replace('-', '_') }}"
+  when: "{{ starter == 'python-package' }}"
+  validator: "{% if not package_name.isidentifier() or package_name != package_name | lower %}invalid import name{% endif %}"
