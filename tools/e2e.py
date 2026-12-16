@@ -9,12 +9,12 @@ import tempfile
 import time
 
 from loguru import logger
-from tasknest import ToolContext, tool
 
 GH = "gh"
 GIT = "git"
 CONFIG = "-c"
 ID = "id"
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def command(*args, cwd=None, env=None):
@@ -90,11 +90,11 @@ def _delete_fixture(endpoint, fixture):
     command(GH, 'api', '-X', 'DELETE', endpoint)
 
 
-def _progress(ctx, message):
-    logger.opt(depth=1).info("[{}] {}", ctx.task_name, message)
+def _progress(message):
+    logger.info("{}", message)
 
 
-def main(ctx: ToolContext):
+def main():
     """Create, test, and remove a private hello fixture."""
     if not os.environ.get('GH_TOKEN'):
         raise SystemExit('Missing GH_TOKEN: configure tmpl environment secret TMPL_E2E_PAT')
@@ -105,10 +105,10 @@ def main(ctx: ToolContext):
     report = Path(os.environ['RUNNER_TEMP']) / 'hello-e2e-report'
     report.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        _progress(ctx, "Rendering hello starter")
-        dest = _render(ctx.repo_root, tmp)
+        _progress("Rendering hello starter")
+        dest = _render(ROOT, tmp)
         sha = _commit(dest)
-        _progress(ctx, f"Creating private fixture {repo}")
+        _progress(f"Creating private fixture {repo}")
         fixture = _create_fixture(owner, name)
         try:
             (report / 'fixture.json').write_text(json.dumps({'repo': repo, 'id': fixture[ID], 'sha': sha}))
@@ -116,20 +116,13 @@ def main(ctx: ToolContext):
                 raise RuntimeError('Unexpected fixture identity or visibility')
             command(GIT, CONFIG, 'credential.helper=', CONFIG, 'credential.helper=!gh auth git-credential',
                     'push', f'https://github.com/{repo}.git', 'HEAD:refs/heads/main', cwd=dest)
-            _progress(ctx, f"Waiting for hello.yml on {repo}@{sha}")
+            _progress(f"Waiting for hello.yml on {repo}@{sha}")
             observe(repo, sha, report)
-            _progress(ctx, f"Hello CI passed; evidence in {report}")
+            _progress(f"Hello CI passed; evidence in {report}")
         finally:
-            _progress(ctx, f"Cleaning up {repo}")
+            _progress(f"Cleaning up {repo}")
             _delete_fixture(endpoint, fixture)
 
 
-@tool(description="Run the live GitHub hello fixture test (CI only).")
-def e2e(ctx: ToolContext) -> None:
-    """Run the fixture test from the Tasknest workspace."""
-    main(ctx)
-
-
 if __name__ == '__main__':
-    root = Path(__file__).resolve().parents[1]
-    main(ToolContext(repo_root=root, project_root=root, task_name="e2e"))
+    main()

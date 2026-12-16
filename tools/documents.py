@@ -1,14 +1,20 @@
 """Render or verify the catalog's checked-in root documents."""
 
+import argparse
+from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
-from tasknest import ToolContext, tool
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
-@tool(description="Render root Markdown from gh-templates, or check for drift.")
-def documents(ctx: ToolContext, check: bool = False) -> None:
+def main() -> None:
     """Compare UTF-8 output byte-for-byte; check mode never writes files."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="fail on drift instead of writing")
+    args = parser.parse_args()
     env = Environment(
-        loader=FileSystemLoader(ctx.repo_root / "gh-templates"),
+        loader=FileSystemLoader(ROOT / "gh-templates"),
         undefined=StrictUndefined, keep_trailing_newline=True,
     )
     stale = []
@@ -16,12 +22,16 @@ def documents(ctx: ToolContext, check: bool = False) -> None:
         template = name + ".j2"
         data = env.get_template(template).render(
             notice=f"<!-- Generated from gh-templates/{template}; edit the template instead. -->",
-            render_command="pixi run --locked tools run documents",
+            render_command="pixi run --locked crossgrain run documents",
         ).encode("utf-8")
-        target = ctx.repo_root / name
+        target = ROOT / name
         if not target.exists() or target.read_bytes() != data:
             stale.append(name)
-            if not check:
+            if not args.check:
                 target.write_bytes(data)
-    if check and stale:
+    if args.check and stale:
         raise ValueError("Stale documents: " + ", ".join(stale) + "; run the documents task")
+
+
+if __name__ == "__main__":
+    main()

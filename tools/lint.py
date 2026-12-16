@@ -1,16 +1,25 @@
-"""Lint the catalog's Python automation."""
+"""Lint the catalog's Python automation, layout, and prose."""
 
-from tasknest import ToolContext, tool
+import subprocess
+from pathlib import Path
 
-
+ROOT = Path(__file__).resolve().parents[1]
 CHECK = "check"
 DOCS = ("README.md", "AGENTS.md", "CONTRIBUTING.md", "backlog", "docs/content/docs")
+TOOLS = (
+    ("rude", CHECK, "--max-line-length", "110", "tools"),
+    ("alint", CHECK),
+    ("rumdl", CHECK, *DOCS),
+    ("vale", *DOCS),
+)
 
 
-@tool(description="Check Python, repository structure, and documentation.")
-def lint(ctx: ToolContext) -> None:
+def main() -> None:
     """Run the offline checks used by template CI."""
-    ctx.run(["rude", CHECK, "--max-line-length", "110", "tools"], cwd=ctx.repo_root)
-    ctx.run(["alint", CHECK], cwd=ctx.repo_root)
-    ctx.run(["rumdl", CHECK, *DOCS], cwd=ctx.repo_root)
-    ctx.run(["vale", *DOCS], cwd=ctx.repo_root)
+    for cmd in TOOLS:
+        print("$", " ".join(cmd), flush=True)
+        subprocess.run(cmd, cwd=ROOT, check=True)
+
+
+if __name__ == "__main__":
+    main()
