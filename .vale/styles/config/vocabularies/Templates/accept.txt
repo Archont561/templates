@@ -1,4 +1,8 @@
 Tasknest
+Crossgrain
+crossgrain
+Isolock
+isolock
 Pixi
 Fumadocs
 alint

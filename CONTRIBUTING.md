@@ -9,7 +9,7 @@ changing starters, tooling, and the handbook.
   own document sources. Keep maintainer credentials, automation, and backlog
   items out of generated starters.
 - Edit the `.md.j2` sources, not the generated root documents. Run
-  `pixi run --locked tools run documents` after edits.
+  `pixi run --locked crossgrain run documents` after edits.
 - Never commit secrets. Fixture credentials live in the protected `tmpl`
   environment only.
 
@@ -26,18 +26,20 @@ The locked environment provides Python, Copier, Vale, rumdl, alint, and Bun.
 ## Before you open a pull request
 
 ```sh
-pixi run --locked tools run lint
-pixi run --locked tools run smoke
+pixi run --locked crossgrain run lint
+pixi run --locked crossgrain run smoke
 ```
 
-Lint covers Python, GitHub Actions, and prose. Smoke renders the Hello
-starter and runs its entrypoint. CI runs both on every pull request.
+Crossgrain plans and runs the catalog's tasks; Pixi provisions the locked
+environment around them. Lint covers Python, GitHub Actions, and prose. Smoke
+renders each starter and runs its entrypoint. CI runs both on every pull
+request.
 
 ## Work on the handbook
 
 ```sh
-pixi run --locked docs-install
-NEXT_PUBLIC_BASE_PATH=/templates pixi run --locked docs-build
+pixi run --locked crossgrain run docs:install
+NEXT_PUBLIC_BASE_PATH=/templates pixi run --locked crossgrain run docs:build
 ```
 
 The handbook source lives in `docs/`. Deployments publish from `main` only.
