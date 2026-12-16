@@ -7,8 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from copier import run_copy
-from tasknest import ToolContext, tool
 
+ROOT = Path(__file__).resolve().parents[1]
 PROJECT_NAME = "Smoke Test"
 HELLO_ONLY = ("tools/hello.py", ".github/workflows/hello.yml")
 PACKAGE_ONLY = ("pyproject.toml", "src", "tests", ".github/workflows/test.yml")
@@ -70,13 +70,16 @@ def check_python_package(source: Path, tmp: str) -> None:
     print(proc.stderr.strip().splitlines()[-1])
 
 
-@tool(description="Render each starter and check the generated projects.")
-def smoke(ctx: ToolContext) -> None:
+def main() -> None:
     """Render fresh projects and verify payload isolation per starter."""
     with TemporaryDirectory() as tmp:
         # Stage only authoring inputs: exercise uncommitted edits, not the last tag.
         source = Path(tmp, "source")
-        shutil.copytree(ctx.repo_root / "templates", source / "templates")
-        shutil.copy2(ctx.repo_root / "copier.yml", source)
+        shutil.copytree(ROOT / "templates", source / "templates")
+        shutil.copy2(ROOT / "copier.yml", source)
         check_hello(source, tmp)
         check_python_package(source, tmp)
+
+
+if __name__ == "__main__":
+    main()
