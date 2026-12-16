@@ -26,5 +26,5 @@ Replace Tasknest with Crossgrain for catalog task orchestration: workspace manif
 <!-- SECTION:EVIDENCE:BEGIN -->
 - **AC #1**—`crossgrain validate` prints `Valid: 1 projects, 9 tasks`; `crossgrain plan check` lists documents-check, lint, and smoke ahead of the aggregate `check` task.
 - **AC #2**—`ci.yml`, `e2e.yml`, and `pages.yml` invoke `pixi run --locked crossgrain run …`; the docs project owns install, lint, and build with `bun` from the locked environment.
-- **AC #3**—`tasknest.toml` is deleted, `pixi.toml` swaps the Tasknest dependency for `crossgrain = "==0.2.0"`, `.alint.yml` watches `crossgrain.toml`, and `tools/` scripts run standalone. The maintainer regenerates the Pixi lock file because the authoring sandbox cannot reach the package channels.
+- **AC #3**—`tasknest.toml` is deleted, `pixi.toml` swaps the Tasknest dependency for `crossgrain = "==0.2.0"`; `.alint.yml` watches `crossgrain.toml`, and `tools/` scripts run standalone. The lock file gained the Crossgrain dependency closure as a PyPI-only edit because the authoring sandbox can't reach the Conda channels.
 <!-- SECTION:EVIDENCE:END -->
