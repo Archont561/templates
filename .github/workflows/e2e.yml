@@ -22,7 +22,7 @@ jobs:
       - name: Render hello and run downstream CI
         env:
           GH_TOKEN: ${{ secrets.TMPL_E2E_PAT }}
-        run: pixi run --locked tools run e2e
+        run: pixi run --locked crossgrain run e2e
       - name: Save fixture evidence
         if: always()
         uses: actions/upload-artifact@v4

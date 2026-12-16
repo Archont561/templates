@@ -1,0 +1,42 @@
+# Workspace-wide coordination for the catalog itself. Starter payloads stay outside it.
+[workspace]
+name = "templates"
+description = "Copier starter catalog"
+projects = ["docs"]
+
+[tasks.documents]
+command = "python tools/documents.py"
+inputs = ["gh-templates/*.j2", "tools/documents.py"]
+cache = false
+tags = ["documents"]
+
+[tasks.documents-check]
+command = "python tools/documents.py --check"
+inputs = ["gh-templates/*.j2", "tools/documents.py", "README.md", "AGENTS.md"]
+cache = false
+tags = ["check", "documents", "ci"]
+
+[tasks.lint]
+command = "python tools/lint.py"
+inputs = ["tools/*.py", ".alint.yml", ".rumdl.toml", ".vale.ini", ".vale/**/*", "*.md", "backlog/**/*.md", "docs/content/docs/**/*"]
+cache = false
+tags = ["check", "lint", "ci"]
+
+[tasks.smoke]
+command = "python tools/smoke.py"
+inputs = ["copier.yml", "templates/**/*", "tools/smoke.py"]
+cache = false
+tags = ["test", "smoke", "ci"]
+
+[tasks.e2e]
+command = "python tools/e2e.py"
+inputs = ["copier.yml", "templates/hello/**/*", "tools/e2e.py"]
+cache = false
+tags = ["test", "e2e"]
+
+[tasks.check]
+command = "python -c \"print('catalog checks complete')\""
+depends = ["documents-check", "lint", "smoke"]
+inputs = ["crossgrain.toml"]
+cache = false
+tags = ["check", "ci"]
