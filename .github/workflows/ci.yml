@@ -15,6 +15,6 @@ jobs:
         with:
           run-install: false
       - run: pixi install --locked
-      - run: pixi run --locked tools run documents --check
-      - run: pixi run --locked tools run lint
-      - run: pixi run tools run smoke
+      - run: pixi run --locked crossgrain run documents-check
+      - run: pixi run --locked crossgrain run lint
+      - run: pixi run --locked crossgrain run smoke

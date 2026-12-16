@@ -13,14 +13,10 @@ vale = ">=3,<4"
 bun = ">=1.3,<2"
 
 [pypi-dependencies]
-tasknest = "==0.4.0"
+crossgrain = "==0.2.0"
 rude-clean-code = "==0.4.0"
 alint = "==0.22.1"
 rumdl = ">=0.3.4, <0.4"
 
 [tasks]
-tools = "python -B -m tasknest"
-docs-install = { cmd = "bun install --frozen-lockfile", cwd = "docs" }
 docs-dev = { cmd = "bun run dev", cwd = "docs" }
-docs-lint = { cmd = "bun run lint", cwd = "docs" }
-docs-build = { cmd = "bun run build", cwd = "docs" }

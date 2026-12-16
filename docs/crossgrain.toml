@@ -1,0 +1,27 @@
+[project]
+name = "docs"
+description = "Static handbook"
+kind = "application"
+languages = ["typescript"]
+tags = ["docs"]
+sources = ["app/**/*", "content/**/*", "lib/**/*", "*.ts", "*.mjs", "*.cjs", "*.json"]
+
+[tasks.install]
+command = "bun install --frozen-lockfile"
+inputs = ["package.json", "bun.lock"]
+cache = false
+tags = ["docs"]
+
+[tasks.lint]
+command = "bun run lint"
+depends = ["install"]
+inputs = ["app/**/*", "lib/**/*", "content/**/*", "*.ts", "*.mjs", "*.json", "biome.json"]
+cache = false
+tags = ["docs", "lint"]
+
+[tasks.build]
+command = "bun run build"
+depends = ["install"]
+inputs = ["app/**/*", "content/**/*", "lib/**/*", "*.ts", "*.mjs", "*.cjs", "*.json", "bun.lock"]
+cache = false
+tags = ["docs", "build"]

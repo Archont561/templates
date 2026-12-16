@@ -1,10 +1,10 @@
 name: Handbook Pages
 on:
   pull_request:
-    paths: ['docs/**', 'pixi.toml', 'pixi.lock', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'crossgrain.toml', 'pixi.toml', 'pixi.lock', '.github/workflows/pages.yml']
   push:
     branches: [main]
-    paths: ['docs/**', 'pixi.toml', 'pixi.lock', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'crossgrain.toml', 'pixi.toml', 'pixi.lock', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,9 +18,9 @@ jobs:
       - uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94
         with:
           run-install: false
-      - run: pixi run --locked docs-install
-      - run: pixi run --locked docs-lint
-      - run: pixi run --locked docs-build
+      - run: pixi run --locked crossgrain run docs:install
+      - run: pixi run --locked crossgrain run docs:lint
+      - run: pixi run --locked crossgrain run docs:build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_TELEMETRY_DISABLED: '1'
